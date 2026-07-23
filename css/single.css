@@ -1,0 +1,87 @@
+* {
+    padding: 0px;
+    margin: 0px;
+    box-sizing: border-box;
+}
+
+body {
+    padding: 0px;
+    margin: 0px;
+    font-family: system-ui;
+    background-color: #2f3349;
+}
+
+.single-page {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 100px;
+    width: 100%;
+    height: 700px;
+}
+
+.backdrop-path {
+    position: absolute;
+    width: 100%;
+    top: 0px;
+    left: 0px;
+}
+
+.path {
+    z-index: 111;
+    background-color: #222d42bd;
+    padding: 20px;
+    width: 250px;
+    height: auto;
+    border-radius: 15px;
+}
+
+.poster-path {
+    width: 100%;
+    border-radius: 15px;
+}
+
+.single-text {
+    z-index: 112;
+    background-color: #222d42bd;
+    padding: 20px;
+    width: 600px;
+    height: 359px;
+    color: white;
+    border-radius: 15px;
+}
+
+
+#loading {
+    width: 100%;
+    height: 100vh;
+    display: none;
+    justify-content: center;
+    align-items: center;
+    padding: 200px 0px;
+    position: fixed;
+    top: 0px;
+    left: 0px;
+    background-color: #2f3349;
+    z-index: 999;
+}
+
+.loader {
+    border: 4px solid rgba(0, 0, 0, 0.562);
+    border-left-color: transparent;
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    animation: spin89345 1s linear infinite;
+}
+
+@keyframes spin89345 {
+  0% {
+    transform: rotate(0deg);
+  }
+
+  100% {
+    transform: rotate(360deg);
+  }
+}
