@@ -5,7 +5,6 @@ let root = document.getElementById('root');
 let img_url = "https://image.tmdb.org/t/p/w500";
 let img_url_original = "https://image.tmdb.org/t/p/original";
 const searchBtn = document.getElementById("search-button");
-const loader = document.getElementById("loading");
 const creditsURL = `https://api.themoviedb.org/3/movie/${movieId}/credits?api_key=${API_KEY}`;
 const credits = document.getElementById("credits");
 const videosURL = `https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${API_KEY}`;
@@ -13,20 +12,23 @@ const videos = document.getElementById("videos");
 const popup = document.getElementById("popup");
 const videoName = document.getElementById("video-name");
 const title = document.getElementById("title");
+const goBack = document.getElementById("go-back");
+
+goBack.addEventListener("click", () => { 
+    location.href = "index.html";
+});
 
 
-
-loader.style.display = "flex";
 fetch(` https://api.themoviedb.org/3/movie/${movieId}?api_key=${API_KEY}`)
 
-.then(res => res.json())
-.then(res => {
+    .then(res => res.json())
+    .then(res => {
         title.innerText = `${res.title}`;
         root.innerHTML = `
         <div class="single-page">
-            <img class="backdrop-path" src="${img_url_original + res.backdrop_path}" alt=""/>
+            <img class="backdrop-path" src="${img_url_original + res.backdrop_path}" alt=" image" />
             <div class="path">
-                <img class="poster-path" src="${img_url + res.poster_path}" alt="${res.title}"/>
+                <img class="poster-path" src="${img_url + res.poster_path}" alt="${res.title}" alt=" " />
             </div>
             <div class="single-text">
                 <h1>${res.title}: ${res.release_date.slice(0, 4)}</h1>
@@ -34,9 +36,8 @@ fetch(` https://api.themoviedb.org/3/movie/${movieId}?api_key=${API_KEY}`)
             </div>
         </div>
     `;
-    
-});
-loader.style.display = "none";
+
+    });
 
 
 fetch(`https://api.themoviedb.org/3/movie/${movieId}/credits?api_key=${API_KEY}`)
@@ -59,23 +60,40 @@ function printCredits(arr) {
         `
     });
 }
+
+
+
 fetch(`https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${API_KEY}`)
-.then((r) => r.json())
-.then((r) => {
-    printVideos(r.results);
-})
+    .then((r) => r.json())
+    .then((r) => {
+        printVideos(r.results);
+        const youtubeLogo = document.querySelectorAll(".youtube-logo");
+        
+        youtubeLogo.forEach((e) => {
+            e.addEventListener("click", () => {
+                popup.style.display = "flex";
+                videoName.src = `https://www.youtube.com/embed/${e.dataset.key}`;
+            });
+        });
+    });
 
 
 function printVideos(arr) {
     videos.innerHTML = "";
     arr.forEach((e) => {
-        
+
         videos.innerHTML +=
         ` 
+        <div class="video-img">
         <img class="video-card" src="https://img.youtube.com/vi/${e.key}/hqdefault.jpg" onclick="openVideo('${e.key}')">
+        
+        <ion-icon data-key="${e.key}" class="youtube-logo" name="logo-youtube"></ion-icon>
+        </div>
         `
     });
+
 }
+
 
 function openVideo(keyOfThat) {
     popup.style.display = "flex";

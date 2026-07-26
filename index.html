@@ -15,7 +15,7 @@
     </div>
     <div class="wrapper">
         <div class="first-block">
-            <div class="first-block-texts">
+            <div id="first-block-texts">
                 <h1>Welcome to my movie web-page</h1>
                 <h3>Find movies, TV shows and more</h3>
             </div>
@@ -23,13 +23,15 @@
                 <input id="searchInp" type="search" placeholder="search a movie">
             </div>
             <div id="categories">
-                
+                <span onclick="getAllMovies()" id="alone-chip">All</span>
             </div>
         </div>
         <div id="root"></div>
     </div>
 
     <script src="script.js"></script>
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
 </body>
 
 </html>
