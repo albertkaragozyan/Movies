@@ -68,10 +68,16 @@ function printMovies(arr) {
   root.innerHTML = "";
   arr.forEach((e) => {
     root.innerHTML +=
-      `<a href="single.html?id=${e.id}" class="card">
-          <img src="${img_url + e.poster_path}" alt="">
+      `
+      <div data-aos="fade-right" class="card">
+       <a href="single.html?id=${e.id}" class="card-a">
+          <div class="card-image">
+            <img src="${img_url + e.poster_path}" alt="">
+          </div>  
           <h2>${e.title}</h2>
-       </a>`;
+       </a>
+      </div> 
+       `;
   });
 }
 

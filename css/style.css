@@ -32,14 +32,30 @@ body {
 
 .card {
     width: 200px;
-    color: white;
-    text-decoration: none;
+    overflow: hidden;
+    border-radius: 10px;
 }
 
-.card>img {
+.card-a {
+    text-decoration: none;
+    color: white;
+}
+
+.card-image {
+    height: 300px;
+    overflow: hidden;
+    border-radius: 10px;
+}
+
+.card-image>img {
     width: 100%;
     object-fit: cover;
     border-radius: 10px;
+    transition: 0.2s;
+}
+
+.card-image>img:hover {
+    transform: scale(1.2);
 }
 
 .first-block {
@@ -167,11 +183,14 @@ body {
         padding: 5px 10px;
     }
 
-    .card {
+    .card,
+    .card-a,
+    .card-image {
         width: 150px;
+        height: auto;
     }
 
-    .card>h2 {
+    .card-a>h2 {
         font-size: 15px;
     }
 }
@@ -182,11 +201,13 @@ body {
         padding: 5px;
     }
 
-    .card {
+    .card,
+    .card-a,
+    .card-image {
         width: 100px;
     }
 
-    .card>h2 {
+    .card-a>h2 {
         font-size: 12px;
     }
 
@@ -245,11 +266,13 @@ body {
 }
 
 @media screen and (max-width: 459px) {
-    .card {
+    .card,
+    .card-a,
+    .card-image {
         width: 80px;
     }
 
-    .card>h2 {
+    .card-a>h2 {
         font-size: 11px;
     }
 
@@ -270,11 +293,13 @@ body {
 }
 
 @media screen and (max-width: 329px) {
-    .card {
+    .card,
+    .card-a,
+    .card-image {
         width: 60px;
     }
 
-    .card>h2 {
+    .card-a>h2 {
         font-size: 10px;
     }
 

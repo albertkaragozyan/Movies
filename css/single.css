@@ -94,15 +94,18 @@ body {
     display: flex;
     justify-content: flex-start;
     align-items: center;
-    margin-bottom: 20px;
+    margin-bottom: 10px;
     padding: 20px 10px;
-    margin-top: 50px;
+    margin-top: 10px;
     overflow-x: auto;
     gap: 20px;
     width: 100%;
 }
 
 .credits-card {
+    display: flex;
+    align-items: center;
+    flex-direction: column;
     width: 200px;
     flex-shrink: 0;
     color: white;
@@ -110,7 +113,9 @@ body {
 
 .credits-card>img {
     width: 100%;
-    border-radius: 20px;
+    height: 200px;
+    object-fit: cover;
+    border-radius: 50%;
 }
 
 #credits::-webkit-scrollbar {
@@ -135,6 +140,7 @@ body {
 
 #videos>img {
     width: 300px;
+    border-radius: 15px;
 }
 
 #videos::-webkit-scrollbar {
@@ -194,6 +200,10 @@ body {
     align-items: center;
 }
 
+
+.video-card {
+    border-radius: 10px;
+}
 
 
 #go-back {

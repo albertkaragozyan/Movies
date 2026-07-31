@@ -54,7 +54,7 @@ function printCredits(arr) {
         credits.innerHTML +=
             ` 
             <div class="credits-card">
-                <img src="${img_url + e.profile_path}" alt="" />
+                <img src="${e.profile_path? img_url + e.profile_path : 'images/avatar.avif'}" alt="" />
                 <p>${e.name}</p>
             </div>
         `
